@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nongnong G FlipCard</title>
+<meta name="description" content="Pumili ng card, kunin ang aguinaldo! A Christmas card game for ninongs and ninangs.">
+<meta property="og:title" content="Nongnong G FlipCard">
+<meta property="og:description" content="Pumili ng card, kunin ang aguinaldo! 🎄">
+<meta name="theme-color" content="#a81d2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FlipCard">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="title">Nongnong G FlipCard</h1>
+  <nav id="tools">
+    <button id="themeBtn" class="icon" aria-label="Switch light or dark theme">🌓</button>
+    <button id="soundBtn" class="icon" aria-label="Mute or unmute">🔊</button>
+    <button id="settingsBtn" class="icon" aria-label="Settings">⚙️</button>
+    <button id="fullBtn" class="pill">Full screen</button>
+  </nav>
+</header>
+<p id="status" role="status" aria-live="polite"></p>
+<main id="board"></main>
+<footer><button id="action" class="primary">Shuffle</button></footer>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<dialog id="setup">
+  <form id="form" novalidate>
+    <h2 id="setupTitle">Set up your cards</h2>
+    <fieldset><legend>Number of cards</legend><div id="counts" class="seg"></div></fieldset>
+    <div class="head"><span>#</span><span>Prize (₱)</span><span>Chance (%)</span><span></span></div>
+    <div id="rows"></div>
+    <button type="button" id="split" class="pill">Split equally</button>
+    <div class="meter"><div id="bar"></div></div>
+    <p id="total" aria-live="polite"></p>
+    <label class="line">PIN to open settings (optional, 4 to 6 digits)
+      <input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+    <div class="actions">
+      <button type="button" id="reset" class="pill">Reset</button>
+      <button type="button" id="exitFull" class="pill">Exit full screen</button>
+      <button type="button" id="cancel" class="pill">Cancel</button>
+      <button type="submit" id="save" class="primary">Start</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="pinBox">
+  <form id="pinForm">
+    <h2>Enter PIN</h2>
+    <input id="pinTry" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="PIN">
+    <p id="pinError" class="bad"></p>
+    <div class="actions">
+      <button type="button" id="pinCancel" class="pill">Cancel</button>
+      <button type="submit" class="primary">Open</button>
+    </div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
