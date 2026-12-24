@@ -39,7 +39,7 @@ $('fullBtn').onclick = () => {
   state.full = true; applyLook(); persist();
   try { (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root)?.catch(() => {}); } catch {}
 };
-$('exitFull').onclick = () => {
+$('exitFull').onclick = $('leaveFull').onclick = () => {
   state.full = false; applyLook(); persist();
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   $('exitFull').hidden = true;
@@ -318,12 +318,6 @@ $('pinForm').onsubmit = e => {
   if ($('pinTry').value !== state.pin) { $('pinError').textContent = 'Wrong PIN'; $('pinTry').value = ''; return; }
   $('pinBox').close(); openSettings();
 };
-const title = $('title');
-let press;
-title.addEventListener('pointerdown', () => { clearTimeout(press); press = setTimeout(requestSettings, 3000); });
-['pointerup', 'pointerleave', 'pointercancel'].forEach(t => title.addEventListener(t, () => clearTimeout(press)));
-title.addEventListener('contextmenu', e => e.preventDefault());
-
 applyLook();
 newRound();
 if (firstTime) openSettings();

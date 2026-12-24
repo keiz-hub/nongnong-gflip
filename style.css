@@ -13,8 +13,9 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.15rem,4.5vw,1.9
 nav{display:flex;gap:6px;margin-left:auto}
 .icon,.pill{min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:0 14px}
 .icon{width:44px;padding:0}
-.full #tools{display:none}
-.full header{justify-content:center}
+.full #tools,body:not(.full) #leaveFull{display:none}
+.full header{justify-content:space-between}
+#leaveFull{margin-left:auto;font-size:.85rem}
 #status{text-align:center;padding:0 12px;min-height:2.8em;display:flex;align-items:center;justify-content:center;font-weight:600}
 #status.win{font-size:clamp(1.1rem,4.5vw,1.7rem);color:var(--green)}
 main{flex:1;min-height:0;position:relative;margin:4px 12px}
